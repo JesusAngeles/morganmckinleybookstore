@@ -1,0 +1,154 @@
+### ---------------------------------------------------------------
+### Bookstore API
+###   use "dev" environment
+### ---------------------------------------------------------------
+
+GET {{baseUrl}}/api/v1/books
+Authorization: {{userAuth}}
+Accept: application/json
+
+### 2. Search books by title (exact match)
+GET {{baseUrl}}/api/v1/books?title=Mr. Midnight
+Authorization: {{userAuth}}
+Accept: application/json
+
+### 3. Search books by author name (exact match)
+GET {{baseUrl}}/api/v1/books?author=Jesus Angeles
+Authorization: {{userAuth}}
+Accept: application/json
+
+### 4. Search books by BOTH title and author
+GET {{baseUrl}}/api/v1/books?title=Mr. Midnight&author=Kathleen Olaybal
+Authorization: {{userAuth}}
+Accept: application/json
+
+### 5. Search returns empty when there is no match
+GET {{baseUrl}}/api/v1/books?title=No Such Book
+Authorization: {{userAuth}}
+Accept: application/json
+
+### 6. Get book by ISBN
+GET {{baseUrl}}/api/v1/books/000-0-000-00000-1
+Authorization: {{userAuth}}
+Accept: application/json
+
+### 7. Get book by ISBN - 404 when not found
+GET {{baseUrl}}/api/v1/books/does-not-exist
+Authorization: {{userAuth}}
+Accept: application/json
+
+### 8. Add a new book (USER role)
+POST {{baseUrl}}/api/v1/books
+Authorization: {{userAuth}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "isbn": "978-0-261-10295-4",
+  "title": "The Two Towers",
+  "authors": [
+    { "name": "Jesus Angeles", "birthday": "1971-10-05" }
+  ],
+  "year": 1954,
+  "price": 19.99,
+  "genre": "Fantasy"
+}
+
+### 9. Add a book with MULTIPLE authors
+POST {{baseUrl}}/api/v1/books
+Authorization: {{userAuth}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "isbn": "978-0-06-230125-6",
+  "title": "The Talisman",
+  "authors": [
+    { "name": "Stephen King", "birthday": "1947-09-21" },
+    { "name": "Peter Straub", "birthday": "1943-03-02" }
+  ],
+  "year": 1984,
+  "price": 18.50,
+  "genre": "Horror"
+}
+
+### 10. Add book that already exists -> 409 Conflict
+POST {{baseUrl}}/api/v1/books
+Authorization: {{userAuth}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "isbn": "000-0-000-00000-1",
+  "title": "Duplicate",
+  "authors": [ { "name": "Someone" } ],
+  "year": 2000,
+  "price": 10.0,
+  "genre": "Any"
+}
+
+### 11. Add book with invalid payload -> 400 Bad Request
+POST {{baseUrl}}/api/v1/books
+Authorization: {{userAuth}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "isbn": "",
+  "title": "",
+  "authors": [],
+  "year": 2000,
+  "price": -1.0,
+  "genre": ""
+}
+
+### 12. Update a book (by ISBN)
+PUT {{baseUrl}}/api/v1/books/978-0-261-10295-4
+Authorization: {{userAuth}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "isbn": "978-0-261-10295-4",
+  "title": "The Two Towers (Updated)",
+  "authors": [
+    { "name": "Jesus Angeles", "birthday": "1971-10-05" }
+  ],
+  "year": 1954,
+  "price": 24.99,
+  "genre": "Fantasy"
+}
+
+### 13. Update a book that doesn't exist -> 404
+PUT {{baseUrl}}/api/v1/books/999-9-999-99999-9
+Authorization: {{userAuth}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "isbn": "999-9-999-99999-9",
+  "title": "Ghost Book",
+  "authors": [ { "name": "No One" } ],
+  "year": 2099,
+  "price": 0.01,
+  "genre": "N/A"
+}
+
+### 14. Delete book AS USER -> 403 Forbidden (role/permission restriction)
+DELETE {{baseUrl}}/api/v1/books/978-0-261-10295-4
+Authorization: {{userAuth}}
+
+### 15. Delete book AS ADMIN -> 204 No Content
+DELETE {{baseUrl}}/api/v1/books/978-0-261-10295-4
+Authorization: {{adminAuth}}
+
+### 16. Delete unknown book AS ADMIN -> 404 Not Found
+DELETE {{baseUrl}}/api/v1/books/does-not-exist
+Authorization: {{adminAuth}}
+
+### 17. Any endpoint with NO credentials -> 401 Unauthorized
+GET {{baseUrl}}/api/v1/books
+
+### 18. Any endpoint with WRONG credentials -> 401 Unauthorized
+GET {{baseUrl}}/api/v1/books
+Authorization: {{badAuth}}

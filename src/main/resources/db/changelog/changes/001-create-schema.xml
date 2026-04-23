@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <changeSet id="001-create-authors" author="bookstore">
+        <createTable tableName="authors">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_authors_name"/>
+            </column>
+            <column name="birthday" type="DATE"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="001-create-books" author="bookstore">
+        <createTable tableName="books">
+            <column name="isbn" type="VARCHAR(20)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="year_of_publication" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="price" type="DOUBLE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="genre" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="001-create-book-authors" author="bookstore">
+        <createTable tableName="book_authors">
+            <column name="book_isbn" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="author_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey tableName="book_authors"
+                       columnNames="book_isbn, author_id"
+                       constraintName="pk_book_authors"/>
+
+        <addForeignKeyConstraint baseTableName="book_authors"
+                                 baseColumnNames="book_isbn"
+                                 referencedTableName="books"
+                                 referencedColumnNames="isbn"
+                                 constraintName="fk_book_authors_book"
+                                 onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint baseTableName="book_authors"
+                                 baseColumnNames="author_id"
+                                 referencedTableName="authors"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_book_authors_author"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="001-create-indexes" author="bookstore">
+        <createIndex indexName="idx_books_title" tableName="books">
+            <column name="title"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

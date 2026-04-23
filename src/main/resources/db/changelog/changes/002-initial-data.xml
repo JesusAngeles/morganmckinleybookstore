@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <changeSet id="002-initial-authors" author="bookstore">
+        <insert tableName="authors">
+            <column name="id" valueNumeric="1"/>
+            <column name="name" value="Jesus Angeles"/>
+            <column name="birthday" valueDate="1971-10-05"/>
+        </insert>
+        <insert tableName="authors">
+            <column name="id" valueNumeric="2"/>
+            <column name="name" value="Kichiro Caoile"/>
+            <column name="birthday" valueDate="2015-06-25"/>
+        </insert>
+        <insert tableName="authors">
+            <column name="id" valueNumeric="3"/>
+            <column name="name" value="Kathleen Olaybal"/>
+            <column name="birthday" valueDate="1981-02-01"/>
+        </insert>
+        <insert tableName="authors">
+            <column name="id" valueNumeric="4"/>
+            <column name="name" value="Charmaine Bates"/>
+            <column name="birthday" valueDate="1993-09-28"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="002-initial-books" author="bookstore">
+        <insert tableName="books">
+            <column name="isbn" value="000-0-000-00000-1"/>
+            <column name="title" value="I Am Nice"/>
+            <column name="year_of_publication" valueNumeric="2021"/>
+            <column name="price" valueNumeric="19.99"/>
+            <column name="genre" value="Fantasy"/>
+        </insert>
+        <insert tableName="books">
+            <column name="isbn" value="000-0-000-00000-2"/>
+            <column name="title" value="The Brave And The Unstoppable"/>
+            <column name="year_of_publication" valueNumeric="2022"/>
+            <column name="price" valueNumeric="22.50"/>
+            <column name="genre" value="Fantasy"/>
+        </insert>
+        <insert tableName="books">
+            <column name="isbn" value="000-0-000-00000-3"/>
+            <column name="title" value="Mr. Midnight"/>
+            <column name="year_of_publication" valueNumeric="2023"/>
+            <column name="price" valueNumeric="14.99"/>
+            <column name="genre" value="Fantasy"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="002-initial-book-authors" author="bookstore">
+        <insert tableName="book_authors">
+            <column name="book_isbn" value="000-0-000-00000-1"/>
+            <column name="author_id" valueNumeric="1"/>
+        </insert>
+        <insert tableName="book_authors">
+            <column name="book_isbn" value="000-0-000-00000-2"/>
+            <column name="author_id" valueNumeric="2"/>
+        </insert>
+        <insert tableName="book_authors">
+            <column name="book_isbn" value="000-0-000-00000-3"/>
+            <column name="author_id" valueNumeric="3"/>
+        </insert>
+        <insert tableName="book_authors">
+            <column name="book_isbn" value="000-0-000-00000-3"/>
+            <column name="author_id" valueNumeric="4"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
